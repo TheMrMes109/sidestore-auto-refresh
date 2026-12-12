@@ -6,12 +6,18 @@ on:
     paths:
       - '.github/workflows/native-build.yml'
       - 'ci/build/**'
+      - 'ci/contracts/integrity/**'
       - 'ci/packaging/native/**'
       - 'ci/qualification/**'
       - 'tests/**'
   pull_request:
     paths:
       - .github/workflows/native-build.yml
+      - ci/build/**
+      - ci/contracts/integrity/**
+      - ci/packaging/native/**
+      - ci/qualification/**
+      - tests/**
 permissions:
   contents: read
 concurrency:
