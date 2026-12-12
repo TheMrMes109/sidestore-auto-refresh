@@ -12,7 +12,7 @@ class NativePRIdentityTests(unittest.TestCase):
     def test_main_push_manual_and_same_repository_pr_builds_are_supported(self):
         text=WORKFLOW.read_text()
         self.assertEqual(text.split('  pull_request:\n',1)[1].split('permissions:',1)[0],
-                         '    paths:\n      - .github/workflows/native-build.yml\n')
+                         '    paths:\n      - .github/workflows/native-build.yml\n      - ci/build/**\n      - ci/contracts/integrity/**\n      - ci/packaging/native/**\n      - ci/qualification/**\n      - tests/**\n')
         self.assertIn('  push:\n    branches: [main]',text)
         self.assertIn('github.event_name == \'push\'',text)
         self.assertIn("github.repository == 'TheMrMes109/sidestore-auto-refresh'",text)
