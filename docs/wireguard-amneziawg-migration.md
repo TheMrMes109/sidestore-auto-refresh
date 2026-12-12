@@ -39,9 +39,9 @@ The candidate implementation is now prepared on the owned component forks and pi
 
 - **minimuxer** — [PR #2](https://github.com/TheMrMes109/minimuxer/pull/2), candidate commit `f046bda7c2a3280c1170fffd590ca58ba0b2b9e3`. Local VPN readiness now observes a vendor-neutral system network path rather than requiring a Wi-Fi-specific path. It still probes the actual paired-device service endpoint. Ambiguous multiple reachable VPN endpoints fail closed.
 - **SideStore** — [PR #2](https://github.com/TheMrMes109/SideStore/pull/2), candidate commit `1926d7c595139e3a6d4dd059dc145c1229eaa01b`. The connection screen explains external WireGuard / AmneziaWG activation, automatic endpoint discovery, manual fallback, and the separate EMProxy relay settings. Its minimuxer submodule points to the owned minimuxer candidate above.
-- **Build graph** — the candidate graph pins these exact owned commits and records their complete reviewed file deltas. The graph validator now permits these two owned forks while preserving the original upstream review baselines.
+- **Build graph** — candidate commits and the SideStore-to-minimuxer submodule link are identified, but the release candidate graph is intentionally unchanged for now. It still points at the previously qualified upstream pins; switching it before component review and native qualification would make an unqualified candidate the default build input.
 
-The component PRs and this integration PR remain drafts. No native Xcode build, IPA, or physical-device qualification is claimed yet. The published v6.0.1 release still uses LocalDevVPN.
+The component PRs and this integration PR remain drafts. No native Xcode build, IPA, or physical-device qualification is claimed yet. The candidate commits are not selected by the release build graph. The published v6.0.1 release still uses LocalDevVPN.
 
 ## Remaining qualification
 
