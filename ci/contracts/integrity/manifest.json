@@ -233,7 +233,7 @@
     "README.ru.md": "cda1009fc65dc2c7fd74f6b371530c4eee0e0d87c591589eef750edb166935e8",
     "docs/README.md": "e04b43ba1cdb6b053031166b3d20d58690fe75d656171c7eb386d27bb78d87f2",
     "docs/wireguard-amneziawg-migration.md": "6dc998c18f20001af0860e1570de99d9416b0f97fde95d0d9b55ab59e436896a",
-    "tests/test_integration_contracts.py": "71f50827ed4cdff7d0dcbeec892fda2f651bfb55bc6ab33fd12135f00369076d"
+    "tests/test_integration_contracts.py": "6235f859fc965ef270313fb2244bcaa4054119c4b5a866c6bf472cc12a60dcf7"
   },
   "schema": "current-source-integrity-v1"
 }
