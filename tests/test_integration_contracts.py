@@ -865,7 +865,8 @@ class WorkflowTests(unittest.TestCase):
         registry = c.load_registry(); graph = json.loads(((ROOT/'ci/build/candidate-graph.json')).read_text())
         plan = ci.source_plan(registry, graph)
         self.assertEqual(len(plan), 7)
-        self.assertTrue(all(repository == 'NRG-Wardog/' + owner and len(commit) == 40 for owner, repository, commit in plan))
+        expected = {name: row['repository'] for name, row in registry['owners'].items() if row['graph_key'] is not None}
+        self.assertTrue(all(repository == expected[owner] and len(commit) == 40 for owner, repository, commit in plan))
         for broken in (dict(graph, owners={}), {'owners': {'LiveContainer': ['elsewhere/LiveContainer', 'a'*40]}}):
             with self.assertRaises(ValueError): ci.source_plan(registry, broken)
         broken = copy.deepcopy(graph); broken['owners']['LiveContainer'][1] = 'main'
