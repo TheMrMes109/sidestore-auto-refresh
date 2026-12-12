@@ -18,18 +18,18 @@ HERE = (_CIPath(__file__).resolve().parents[2]/'ci/qualification/native')
 # New repositories/owner paths require code review, not only a manifest edit.
 BASELINE_OWNERS = {
     'LiveContainer': ('NRG-Wardog/LiveContainer', '8808211d340c6e9e2a6274c0eaa863d7ab09474f'),
-    'SideStore': ('NRG-Wardog/SideStore', '5afdedc3e50be60082ac1d405a456274920b8eab'),
+    'SideStore': ('TheMrMes109/SideStore', '5afdedc3e50be60082ac1d405a456274920b8eab'),
     'AnisetteKit': ('NRG-Wardog/AnisetteKit', '3e670c2e1b72ff328d3a64353d8de2418df87e73'),
     'idevice': ('NRG-Wardog/idevice', '774f02a6d29777c85400f4ba7fa69c12b4227fb3'),
     'RemotePairingKit': ('mahee96/RemotePairingKit', 'e3f70d16c0c551540a533a39d540e78e5b0a60a8'),
     'jktcp': ('NRG-Wardog/jktcp', 'a46594f6af56b66b6d9342ed9f5ee6d1b7fb9cc9'),
     'SideStore/Dependencies/SideSign': ('NRG-Wardog/SideSign', '483c626d6e5004b45298518352307eb492fe1ccd'),
-    'SideStore/Dependencies/minimuxer': ('NRG-Wardog/minimuxer', '4ca3af5270de8aa48e8bc100eadf1b3550260ea2'),
+    'SideStore/Dependencies/minimuxer': ('TheMrMes109/minimuxer', '4ca3af5270de8aa48e8bc100eadf1b3550260ea2'),
     'LiveContainer/OpenSSL': ('krzyzanowskim/OpenSSL', '623c84da314e85363236507ca38a4bde65df21c3'),
     'idevice/cpp/plist_ffi': ('jkcoxson/plist_ffi', '66e6e6362b58bc361725c3e1b0a34af498aa2b3a'),
     'LiveContainer/litehook': ('LiveContainerMirror/litehook', 'a7e9f599d7f0b3d77008ad62bf10cb10dab6eca9'),
 }
-REQUIRED_DELTAS = {'LiveContainer', 'SideStore', 'SideStore/Dependencies/SideSign', 'idevice'}
+REQUIRED_DELTAS = {'LiveContainer', 'SideStore', 'SideStore/Dependencies/SideSign', 'SideStore/Dependencies/minimuxer', 'idevice'}
 
 
 def require(ok, message):
