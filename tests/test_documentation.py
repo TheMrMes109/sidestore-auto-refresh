@@ -25,7 +25,7 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn('releases/tag/' + version, text, path.name)
 
     def test_docs_contains_only_general_architecture(self):
-        self.assertEqual({p.relative_to(ROOT / "docs").as_posix() for p in (ROOT / "docs").rglob("*") if p.is_file()}, {"README.md"})
+        self.assertEqual({p.relative_to(ROOT / "docs").as_posix() for p in (ROOT / "docs").rglob("*") if p.is_file()}, {"README.md", "wireguard-amneziawg-migration.md"})
 
     def test_current_documentation_links_exist(self):
         paths = GUIDES + [ROOT / 'CONTRIBUTING.md', ROOT / 'ci/README.md', ROOT / 'docs/README.md']

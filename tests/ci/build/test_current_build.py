@@ -61,7 +61,9 @@ class CurrentBuildTests(unittest.TestCase):
     def test_manual_build_has_no_branch_lock_or_automatic_publication(self):
         text=WORKFLOW.read_text()
         self.assertIn('  workflow_dispatch:\n',text)
-        self.assertNotIn('  push:',text)
+        self.assertIn('  push:\n    branches: [main]',text)
+        self.assertIn("github.event_name == 'push'",text)
+        self.assertIn('sidestore-livecontainer-ipa-',text)
         self.assertIn("github.event_name == 'workflow_dispatch'",text)
         self.assertNotIn("github.ref == 'refs/heads/validation/cold-vpn'",text)
         self.assertIn('contents: read',text)
@@ -80,11 +82,11 @@ class CurrentBuildTests(unittest.TestCase):
         steps=steps[:start]+steps[end:]
         steps=steps.replace('record.py receipt-current','record.py receipt')
         self.assertEqual(hashlib.sha256(steps.encode()).hexdigest(),
-                         'e1a25c2437f70abe138d8cfd37e3172e23c19babb9e1f47d989075c37b3f93bb')
+                         '4ea7a049273aaa79b114e8dc3fb30af33d7ca7c411c38aa54b26835b95fd49f2')
         added = '          python3 -B harness/tests/ci/native/test_owner_fixes_projection.py --sources sources\n'
         self.assertEqual(steps.count(added), 1)
         self.assertEqual(hashlib.sha256(steps.replace(added, '', 1).encode()).hexdigest(),
-                         '08ed1cd77a0420a2efd3f3de488d38ccc13168794a2ddfa0853add20a2db03a9')
+                         'e109d04c22320c23d3fb4c15b29a10c94791fad82e03132ce308ae53ba0a33b8')
 
     def test_current_mode_requires_cms_without_historical_branch(self):
         # Execute the real receipt preamble, stopping before unrelated native

@@ -815,7 +815,7 @@ class PinnedInventoryTests(unittest.TestCase):
         self.git(self.owner, 'remote', 'add', 'origin', 'https://github.com/NRG-Wardog/Example.git')
         self.registry = fixture()
         self.registry['owners']['Example']['repository'] = 'NRG-Wardog/Example'
-        self.registry['owners']['sidestore-auto-refresh'] = {'repository': 'NRG-Wardog/sidestore-auto-refresh', 'graph_key': None}
+        self.registry['owners']['sidestore-auto-refresh'] = {'repository': 'TheMrMes109/sidestore-auto-refresh', 'graph_key': None}
         extra = copy.deepcopy(self.registry['features'][0]); extra['id'] = 'builder-policy'
         for kind in ('modules', 'integration_points', 'regressions'):
             for row in extra[kind]: row['owner'] = 'sidestore-auto-refresh'
@@ -865,7 +865,8 @@ class WorkflowTests(unittest.TestCase):
         registry = c.load_registry(); graph = json.loads(((ROOT/'ci/build/candidate-graph.json')).read_text())
         plan = ci.source_plan(registry, graph)
         self.assertEqual(len(plan), 7)
-        self.assertTrue(all(repository == 'NRG-Wardog/' + owner and len(commit) == 40 for owner, repository, commit in plan))
+        expected = {name: row['repository'] for name, row in registry['owners'].items() if row['graph_key'] is not None}
+        self.assertTrue(all(repository == expected[owner] and len(commit) == 40 for owner, repository, commit in plan))
         for broken in (dict(graph, owners={}), {'owners': {'LiveContainer': ['elsewhere/LiveContainer', 'a'*40]}}):
             with self.assertRaises(ValueError): ci.source_plan(registry, broken)
         broken = copy.deepcopy(graph); broken['owners']['LiveContainer'][1] = 'main'

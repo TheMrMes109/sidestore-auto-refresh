@@ -13,6 +13,15 @@ import re
 import sys
 
 ROOT = (_CIPath(__file__).resolve().parents[3])
+EXPECTED_OWNER_REPOSITORIES = {
+    'LiveContainer': 'NRG-Wardog/LiveContainer',
+    'SideStore': 'TheMrMes109/SideStore',
+    'SideSign': 'NRG-Wardog/SideSign',
+    'AnisetteKit': 'NRG-Wardog/AnisetteKit',
+    'idevice': 'NRG-Wardog/idevice',
+    'jktcp': 'NRG-Wardog/jktcp',
+    'minimuxer': 'TheMrMes109/minimuxer',
+}
 sys.path.insert(0, str(ROOT / 'scripts'))
 from integration_contracts import git, load_registry, require, unique_pairs, validate_inventory
 
@@ -23,12 +32,13 @@ def source_plan(registry, graph):
     for owner, metadata in registry['owners'].items():
         key = metadata['graph_key']
         if key is None:
-            require(owner == 'sidestore-auto-refresh', 'Only builder may omit graph key')
+            require(owner == 'sidestore-auto-refresh' and metadata['repository'] == 'TheMrMes109/sidestore-auto-refresh', 'Only the owned builder may omit graph key')
             continue
         row = graph['owners'].get(key)
         require(isinstance(row, list) and len(row) == 2, 'Missing graph owner: ' + owner)
         repository, commit = row
-        require(repository == metadata['repository'] and repository == 'NRG-Wardog/' + owner,
+        expected_repository = EXPECTED_OWNER_REPOSITORIES.get(owner, 'NRG-Wardog/' + owner)
+        require(repository == metadata['repository'] == expected_repository,
                 'Candidate owner repository differs: ' + owner)
         require(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit), 'Unpinned graph owner: ' + owner)
         result.append((owner, repository, commit))
@@ -47,7 +57,7 @@ def verify(registry, graph, sources, builder):
         identities[owner] = {'repository': repository, 'commit': commit,
                              'tree': git(roots[owner], 'rev-parse', commit + '^{tree}').decode().strip()}
     builder_commit = git(builder, 'rev-parse', 'HEAD').decode().strip()
-    identities['sidestore-auto-refresh'] = {'repository': 'NRG-Wardog/sidestore-auto-refresh',
+    identities['sidestore-auto-refresh'] = {'repository': registry['owners']['sidestore-auto-refresh']['repository'],
                                           'commit': builder_commit,
                                           'tree': git(builder, 'rev-parse', 'HEAD^{tree}').decode().strip()}
     result = validate_inventory(registry, roots)

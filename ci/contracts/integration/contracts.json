@@ -2,7 +2,7 @@
   "schema_version": 1,
   "owners": {
     "sidestore-auto-refresh": {
-      "repository": "NRG-Wardog/sidestore-auto-refresh",
+      "repository": "TheMrMes109/sidestore-auto-refresh",
       "graph_key": null
     },
     "LiveContainer": {
@@ -10,7 +10,7 @@
       "graph_key": "LiveContainer"
     },
     "SideStore": {
-      "repository": "NRG-Wardog/SideStore",
+      "repository": "TheMrMes109/SideStore",
       "graph_key": "SideStore"
     },
     "SideSign": {
@@ -30,7 +30,7 @@
       "graph_key": "jktcp"
     },
     "minimuxer": {
-      "repository": "NRG-Wardog/minimuxer",
+      "repository": "TheMrMes109/minimuxer",
       "graph_key": "SideStore/Dependencies/minimuxer"
     }
   },
@@ -617,7 +617,7 @@
     },
     {
       "id": "transport-readiness",
-      "contract": "Preserve LocalDevVPN \u2192 Lockdown \u2192 CoreDeviceProxy \u2192 CDTunnel \u2192 RSD selection, leases, cancellation and bounded readiness.",
+      "contract": "Preserve LocalDevVPN → Lockdown → CoreDeviceProxy → CDTunnel → RSD selection, leases, cancellation and bounded readiness.",
       "limitations": "Fixtures and source checks do not prove real device behavior; native and device acceptance remain separate.",
       "modules": [
         {

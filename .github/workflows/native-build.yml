@@ -1,9 +1,23 @@
-name: Build and package pinned maintained graph (6.0.1 basis)
+name: Build and package SideStore + LiveContainer IPA
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-build.yml'
+      - 'ci/build/**'
+      - 'ci/contracts/integrity/**'
+      - 'ci/packaging/native/**'
+      - 'ci/qualification/**'
+      - 'tests/**'
   pull_request:
     paths:
       - .github/workflows/native-build.yml
+      - ci/build/**
+      - ci/contracts/integrity/**
+      - ci/packaging/native/**
+      - ci/qualification/**
+      - tests/**
 permissions:
   contents: read
 concurrency:
@@ -11,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   compile:
-    if: github.repository == 'NRG-Wardog/sidestore-auto-refresh' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+    if: github.repository == 'TheMrMes109/sidestore-auto-refresh' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: macos-26
     timeout-minutes: 100
     env:
@@ -44,7 +58,7 @@ jobs:
       - name: Checkout workflow and evidence recorder only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          repository: NRG-Wardog/sidestore-auto-refresh
+          repository: ${{ github.repository }}
           ref: ${{ github.sha }}
           path: harness
           persist-credentials: false
@@ -975,7 +989,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: experimental-issues-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: sidestore-livecontainer-ipa-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: diagnostic/
           if-no-files-found: error
           compression-level: 0
