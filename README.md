@@ -7,7 +7,7 @@
 
 An independent LiveContainer + SideStore build with a unified interface for guest apps, signing, installation, and on-device refresh.
 
-Normal use stays in **Home / Apps / Sources / Refresh / Settings**. A computer is needed for initial installation and pairing. The supported refresh path uses **Wi-Fi + official LocalDevVPN**; cellular-only refresh is not a supported promise.
+Normal use stays in **Home / Apps / Sources / Refresh / Settings**. A computer is needed for initial installation and pairing. The published **v6.0.1** release uses **Wi-Fi + official LocalDevVPN**. An unreleased development candidate is being migrated to user-managed **WireGuard / AmneziaWG**; see the [migration status](docs/wireguard-amneziawg-migration.md). Cellular-only refresh is not promised.
 
 This is not an official [LiveContainer](https://github.com/LiveContainer/LiveContainer) or [SideStore](https://github.com/SideStore/SideStore) release.
 
@@ -35,7 +35,9 @@ You need a supported iPhone or iPad, a computer, an Apple Account for signing, d
 
 **Pairing files contain private device credentials. Never attach them to an issue, public log, or screenshot.**
 
-### Configure LocalDevVPN
+### Configure LocalDevVPN (published v6.0.1 release only)
+
+The WireGuard / AmneziaWG candidate is not included in the published IPA and has not yet passed physical-device qualification. Do not use the candidate instructions as a claim of released support.
 
 Install the official **[LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044)** by **Coxson Engineering LLC**. This route does not require an additional IKEv2/IPsec VPN.
 
