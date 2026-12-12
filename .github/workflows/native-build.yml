@@ -985,7 +985,7 @@ jobs:
           export PATH="$LDID_PREFIX/bin:$PATH"
           { xcodebuild -version; brew list --versions ldid; shasum -a 256 "$LDID_PREFIX/bin/ldid"; } > package-evidence/toolchain.log
           python3 harness/ci/packaging/native/package_candidate.py --same-run-qualified-size --language-switch --cold-vpn --multitask 2>&1 | tee package-evidence/package.log
-      - name: Upload combined SideStore and LiveContainer IPA
+      - name: Upload experimental candidate IPA and provenance
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
