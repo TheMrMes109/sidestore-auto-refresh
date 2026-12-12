@@ -19,6 +19,13 @@ def fixture():
 
 
 class CandidateGraphTests(unittest.TestCase):
+    def test_wireguard_components_use_owned_forks_with_original_review_baselines(self):
+        self.assertEqual(BASELINE_OWNERS['SideStore'],
+                         ('TheMrMes109/SideStore', '5afdedc3e50be60082ac1d405a456274920b8eab'))
+        self.assertEqual(BASELINE_OWNERS['SideStore/Dependencies/minimuxer'],
+                         ('TheMrMes109/minimuxer', '4ca3af5270de8aa48e8bc100eadf1b3550260ea2'))
+        self.assertIn('SideStore/Dependencies/minimuxer', REQUIRED_DELTAS)
+
     def load(self, value):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'graph.json'
