@@ -38,7 +38,7 @@
     "ci/packaging/zopfli/reviewed-native/pinned-input/test_owned_simulator_cleanup.py": "0e5b03f70117ff31a5eeb3c8a35a6dfcbf7c13c0fa3e3cff610dece373fb8bce",
     "ci/qualification/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ci/qualification/native/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ci/qualification/native/owner-fixes-source-delta.json": "73ca8c60a12b8cd416acd7e431794d86bec8947bbaa2ed92ed00543da87e0dee",
+    "ci/qualification/native/owner-fixes-source-delta.json": "fdc931caddc68a25c0069295af823a9344f7feab0887da20012c76609aacf452",
     "ci/qualification/native/owner_fixes_projection.py": "51538bf92fb8e5d9fe10614e4dbdfea777dd43eda4aaaf4b589a401147fa511d",
     "ci/workflow_jobs.py": "19d8665a84d8b5a2693fc9b9aff6da22f9218b21aaed1e381810a694c3df6d1e",
     "migration/tests/test_maintained_package_evidence.py": "a7a97347ec092d8ae3aa08f1736920324a6475d58be11fa73eed465bb2e3f8fa",
