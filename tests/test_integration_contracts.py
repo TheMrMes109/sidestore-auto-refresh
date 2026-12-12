@@ -815,7 +815,7 @@ class PinnedInventoryTests(unittest.TestCase):
         self.git(self.owner, 'remote', 'add', 'origin', 'https://github.com/NRG-Wardog/Example.git')
         self.registry = fixture()
         self.registry['owners']['Example']['repository'] = 'NRG-Wardog/Example'
-        self.registry['owners']['sidestore-auto-refresh'] = {'repository': 'NRG-Wardog/sidestore-auto-refresh', 'graph_key': None}
+        self.registry['owners']['sidestore-auto-refresh'] = {'repository': 'TheMrMes109/sidestore-auto-refresh', 'graph_key': None}
         extra = copy.deepcopy(self.registry['features'][0]); extra['id'] = 'builder-policy'
         for kind in ('modules', 'integration_points', 'regressions'):
             for row in extra[kind]: row['owner'] = 'sidestore-auto-refresh'
