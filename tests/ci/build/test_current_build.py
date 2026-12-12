@@ -82,11 +82,11 @@ class CurrentBuildTests(unittest.TestCase):
         steps=steps[:start]+steps[end:]
         steps=steps.replace('record.py receipt-current','record.py receipt')
         self.assertEqual(hashlib.sha256(steps.encode()).hexdigest(),
-                         'e33d60d0d297daf99c8236939126ecc153719b300e2063044568ba1d5f60a915')
+                         '4ea7a049273aaa79b114e8dc3fb30af33d7ca7c411c38aa54b26835b95fd49f2')
         added = '          python3 -B harness/tests/ci/native/test_owner_fixes_projection.py --sources sources\n'
         self.assertEqual(steps.count(added), 1)
         self.assertEqual(hashlib.sha256(steps.replace(added, '', 1).encode()).hexdigest(),
-                         'fce413f7a11db6c62a74cc8619f519a12d6d750412dd8bd605669069088c7f3b')
+                         'e109d04c22320c23d3fb4c15b29a10c94791fad82e03132ce308ae53ba0a33b8')
 
     def test_current_mode_requires_cms_without_historical_branch(self):
         # Execute the real receipt preamble, stopping before unrelated native
