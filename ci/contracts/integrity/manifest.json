@@ -17,8 +17,8 @@
     "ci/build/contracts/source_selection.py": "02abf5b6893bf9433aa7cb3b2e9b1b9b0d2171f35d914cb1a2bdcf7f7b277d4d",
     "ci/build/record.py": "df926786770803c3eed89cb212f6f803ba8505a7b82b3db2fbba493c2e57ba63",
     "ci/build/transport_abi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ci/contracts/integration/contracts.json": "67de3848ef0c3c4aa5403974c7c74c6562efbb4b894b8d9ba18abe1dfd67bd96",
-    "ci/contracts/integration/verify_inventory.py": "13a6f58ea5855009e50c8b369862ccc37f355a4578bce014e74a0c17846cab43",
+    "ci/contracts/integration/contracts.json": "a606cbb52cc1869ad14b13feec94c93acc7ccee9ff2427fcdff854bd235fc27e",
+    "ci/contracts/integration/verify_inventory.py": "cc2255a2c47cfab707311cc831925a75394530ae9126302e8a9f47c57563602d",
     "ci/contracts/product-tests.json": "2e3b310c0ad3e677c59caaf0faac65df98a06a5f90dbaaf3788b00b8dde7c120",
     "ci/contracts/verify_product_tests.py": "739b312527127fa9e12902ff0efb9a6de6437cca0e8f06d9f48ddaa83e92c293",
     "ci/diagnostics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -107,7 +107,7 @@
     "tests/authentication/test_v3_signer_model.py": "530d3f8d7b8175a9688024b143ec873150387af225e8007f6f131e4c29410288",
     "tests/authentication/test_v3_signout_postcondition.py": "74e85334f1283646b1ac0b747d6977be37446c32e3506cd69804fb92b887c583",
     "tests/ci/build/test_ci_ownership.py": "ae8bccb1c16f2401f93da02c44489beada799b51a09d8d70db3e4dc74f2f8901",
-    "tests/ci/build/test_current_build.py": "6c94b646790145d0dc138f16baef9146857394e9bb22c7fb59b2503307553e2b",
+    "tests/ci/build/test_current_build.py": "2c42fcdd54636e94fbc980d3989cf0924ef6beed63ff6ec9fff93e4ed3eb4ec1",
     "tests/ci/build/test_native_owner_environment.py": "3f98d68b5a3df7935971a0aa36d422fdb71015891ba8c09a70569bbc35b7f5d2",
     "tests/ci/build/test_native_pr_identity.py": "08d2b9039f7270b98edfbe8a8bd6b1068bb3fdc8df1009b89716d9c5dddd74f5",
     "tests/ci/build/test_product_inventory.py": "309ac11c2bacc12ea58ff1fcb518b8d853a07268d96c07f8dc3717020ea66bf1",
@@ -232,7 +232,8 @@
     "README.md": "211ecae8e9fed7f6dc224a8b008a665949f4eb67b222737378df8e0e5a902463",
     "README.ru.md": "7a7acf571284dce85345654d213ed3bab73076bd5bef05d01bb7df21a0b05769",
     "docs/README.md": "e04b43ba1cdb6b053031166b3d20d58690fe75d656171c7eb386d27bb78d87f2",
-    "docs/wireguard-amneziawg-migration.md": "a2fe94f1dde8de5ac9c7f384afa2da4505a0eccfe0a9c8b30b33ac6f6310bca5"
+    "docs/wireguard-amneziawg-migration.md": "a2fe94f1dde8de5ac9c7f384afa2da4505a0eccfe0a9c8b30b33ac6f6310bca5",
+    "tests/test_integration_contracts.py": "71f50827ed4cdff7d0dcbeec892fda2f651bfb55bc6ab33fd12135f00369076d"
   },
   "schema": "current-source-integrity-v1"
 }
