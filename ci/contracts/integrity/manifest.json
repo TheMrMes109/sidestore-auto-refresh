@@ -18,7 +18,7 @@
     "ci/build/record.py": "df926786770803c3eed89cb212f6f803ba8505a7b82b3db2fbba493c2e57ba63",
     "ci/build/transport_abi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ci/contracts/integration/contracts.json": "a606cbb52cc1869ad14b13feec94c93acc7ccee9ff2427fcdff854bd235fc27e",
-    "ci/contracts/integration/verify_inventory.py": "cc2255a2c47cfab707311cc831925a75394530ae9126302e8a9f47c57563602d",
+    "ci/contracts/integration/verify_inventory.py": "88f9879d4b4f219a465c327b5140c1c885eeb8cdc4d8d0c23ae97f5d3db9ef70",
     "ci/contracts/product-tests.json": "2e3b310c0ad3e677c59caaf0faac65df98a06a5f90dbaaf3788b00b8dde7c120",
     "ci/contracts/verify_product_tests.py": "739b312527127fa9e12902ff0efb9a6de6437cca0e8f06d9f48ddaa83e92c293",
     "ci/diagnostics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
