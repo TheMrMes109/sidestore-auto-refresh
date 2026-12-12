@@ -41,7 +41,7 @@ The candidate implementation is now prepared on the owned component forks and pi
 - **SideStore** — [PR #2](https://github.com/TheMrMes109/SideStore/pull/2), candidate commit `1926d7c595139e3a6d4dd059dc145c1229eaa01b`. The connection screen explains external WireGuard / AmneziaWG activation, automatic endpoint discovery, manual fallback, and the separate EMProxy relay settings. Its minimuxer submodule points to the owned minimuxer candidate above.
 - **Build graph** — candidate commits and the SideStore-to-minimuxer submodule link are identified, but the release candidate graph is intentionally unchanged for now. It still points at the previously qualified upstream pins; switching it before component review and native qualification would make an unqualified candidate the default build input.
 
-The component PRs and this integration PR remain drafts. No native Xcode build, IPA, or physical-device qualification is claimed yet. The candidate commits are not selected by the release build graph. The published v6.0.1 release still uses LocalDevVPN.
+The component changes and integration workflow are now merged into `main`. The native IPA workflow runs on main pushes and can also be started manually: [Build and package SideStore + LiveContainer IPA](https://github.com/TheMrMes109/sidestore-auto-refresh/actions/workflows/native-build.yml). Its artifact is an experimental sideloading IPA, not an App Store-signed release. Physical-device qualification remains outstanding. The published v6.0.1 release still uses LocalDevVPN.
 
 ## Remaining qualification
 
