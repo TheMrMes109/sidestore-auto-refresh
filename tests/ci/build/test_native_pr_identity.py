@@ -9,11 +9,15 @@ ROOT=Path(__file__).resolve().parents[3]
 WORKFLOW=ROOT/'.github/workflows/native-build.yml'
 
 class NativePRIdentityTests(unittest.TestCase):
-    def test_only_workflow_changes_trigger_same_repository_pr_builds(self):
+    def test_main_push_manual_and_same_repository_pr_builds_are_supported(self):
         text=WORKFLOW.read_text()
         self.assertEqual(text.split('  pull_request:\n',1)[1].split('permissions:',1)[0],
                          '    paths:\n      - .github/workflows/native-build.yml\n')
-        self.assertNotIn('  push:',text)
+        self.assertIn('  push:\n    branches: [main]',text)
+        self.assertIn('github.event_name == \'push\'',text)
+        self.assertIn("github.repository == 'TheMrMes109/sidestore-auto-refresh'",text)
+        self.assertIn('repository: ${{ github.repository }}',text)
+        self.assertIn('sidestore-livecontainer-ipa-${{ github.sha }}',text)
         self.assertIn('github.event.pull_request.head.repo.full_name == github.repository',text)
         self.assertIn('cancel-in-progress: false',text)
         self.assertLess(text.index('Verify PR merge tree'),text.index('Record candidate harness identity'))
