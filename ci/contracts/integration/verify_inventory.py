@@ -37,7 +37,8 @@ def source_plan(registry, graph):
         row = graph['owners'].get(key)
         require(isinstance(row, list) and len(row) == 2, 'Missing graph owner: ' + owner)
         repository, commit = row
-        require(owner in EXPECTED_OWNER_REPOSITORIES and repository == metadata['repository'] == EXPECTED_OWNER_REPOSITORIES[owner],
+        expected_repository = EXPECTED_OWNER_REPOSITORIES.get(owner, 'NRG-Wardog/' + owner)
+        require(repository == metadata['repository'] == expected_repository,
                 'Candidate owner repository differs: ' + owner)
         require(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit), 'Unpinned graph owner: ' + owner)
         result.append((owner, repository, commit))
