@@ -11,9 +11,9 @@ Normal use stays in Home, Apps, Sources, Refresh and Settings.
 - **SideSign / AnisetteKit:** signing, authentication and anisette integration.
 - **minimuxer / idevice / jktcp:** device transport and native interfaces.
 
-The current released route still documents LocalDevVPN, Lockdown, CoreDeviceProxy,
-CDTunnel and RSD. The planned replacement supports user-managed WireGuard and
-AmneziaWG tunnels; see the [migration specification](wireguard-amneziawg-migration.md).
+The published v6.0.1 release still documents LocalDevVPN, Lockdown, CoreDeviceProxy,
+CDTunnel and RSD. The development candidate now contains user-managed WireGuard and
+AmneziaWG transport changes in the owned component forks; see the [migration status](wireguard-amneziawg-migration.md).
 A VPN connection alone does not establish that refresh succeeded.
 
 ## Repository responsibilities
