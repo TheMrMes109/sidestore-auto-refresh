@@ -17,7 +17,7 @@
     "ci/build/contracts/source_selection.py": "02abf5b6893bf9433aa7cb3b2e9b1b9b0d2171f35d914cb1a2bdcf7f7b277d4d",
     "ci/build/record.py": "df926786770803c3eed89cb212f6f803ba8505a7b82b3db2fbba493c2e57ba63",
     "ci/build/transport_abi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ci/contracts/integration/contracts.json": "a606cbb52cc1869ad14b13feec94c93acc7ccee9ff2427fcdff854bd235fc27e",
+    "ci/contracts/integration/contracts.json": "71074e7e8bed792328d1ddf02483a1b6ab770ef5c4f1c4d4f0e5f2407487d860",
     "ci/contracts/integration/verify_inventory.py": "88f9879d4b4f219a465c327b5140c1c885eeb8cdc4d8d0c23ae97f5d3db9ef70",
     "ci/contracts/product-tests.json": "2e3b310c0ad3e677c59caaf0faac65df98a06a5f90dbaaf3788b00b8dde7c120",
     "ci/contracts/verify_product_tests.py": "739b312527127fa9e12902ff0efb9a6de6437cca0e8f06d9f48ddaa83e92c293",
@@ -229,10 +229,10 @@
     "tests/test_verify_candidate_ipa.py": "f397debc025910e0d7cff79d865f5403362779c0eba838f99ebabfac5404318b",
     "ci/build/verify_candidate_graph.py": "eb730266ecd0a25771da8688dac5b88e2eb314202a6eed1e095c273b32b414f3",
     "tests/test_documentation.py": "793502e8732f6e3da38669630df8a4e56318a63486266d058eff75aeff3c32b3",
-    "README.md": "211ecae8e9fed7f6dc224a8b008a665949f4eb67b222737378df8e0e5a902463",
-    "README.ru.md": "7a7acf571284dce85345654d213ed3bab73076bd5bef05d01bb7df21a0b05769",
+    "README.md": "0d5d7cdf8c46fa320dc89f6202f8f82cb76e3b6fc406f48df2e9a9df3b9dd7c2",
+    "README.ru.md": "cda1009fc65dc2c7fd74f6b371530c4eee0e0d87c591589eef750edb166935e8",
     "docs/README.md": "e04b43ba1cdb6b053031166b3d20d58690fe75d656171c7eb386d27bb78d87f2",
-    "docs/wireguard-amneziawg-migration.md": "a2fe94f1dde8de5ac9c7f384afa2da4505a0eccfe0a9c8b30b33ac6f6310bca5",
+    "docs/wireguard-amneziawg-migration.md": "6dc998c18f20001af0860e1570de99d9416b0f97fde95d0d9b55ab59e436896a",
     "tests/test_integration_contracts.py": "71f50827ed4cdff7d0dcbeec892fda2f651bfb55bc6ab33fd12135f00369076d"
   },
   "schema": "current-source-integrity-v1"
