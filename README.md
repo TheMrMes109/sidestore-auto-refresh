@@ -1,101 +1,100 @@
 # LiveContainer + SideStore Auto-Refresh
 
 <!-- README language selector -->
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [עברית](README.he.md)
+[Русский](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [עברית](README.he.md)
 <!-- /README language selector -->
 
+Независимая сборка LiveContainer + SideStore с единым интерфейсом для гостевых приложений, подписи, установки и обновления подписи на устройстве.
 
-An independent LiveContainer + SideStore build with a unified interface for guest apps, signing, installation, and on-device refresh.
+Основные разделы: **Home / Apps / Sources / Refresh / Settings**. Для первой установки и создания пары нужен компьютер. Опубликованный релиз **v6.0.1** использует **Wi-Fi + официальный LocalDevVPN**. Отдельная неопубликованная версия-кандидат переводится на пользовательские клиенты **WireGuard / AmneziaWG**; см. [статус миграции](docs/wireguard-amneziawg-migration.md). Работа только через сотовую сеть не обещается.
 
-Normal use stays in **Home / Apps / Sources / Refresh / Settings**. A computer is needed for initial installation and pairing. The published **v6.0.1** release uses **Wi-Fi + official LocalDevVPN**. An unreleased development candidate is being migrated to user-managed **WireGuard / AmneziaWG**; see the [migration status](docs/wireguard-amneziawg-migration.md). Cellular-only refresh is not promised.
-
-This is not an official [LiveContainer](https://github.com/LiveContainer/LiveContainer) or [SideStore](https://github.com/SideStore/SideStore) release.
+Это не официальный выпуск [LiveContainer](https://github.com/LiveContainer/LiveContainer) или [SideStore](https://github.com/SideStore/SideStore).
 
 <a id="verification-status"></a>
-## Download
+## Скачать
 
-**[Download v6.0.1 IPA](https://github.com/NRG-Wardog/sidestore-auto-refresh/releases/download/v6.0.1/LiveContainer-SideStore-v6.0.1.ipa)** · [Release notes and limitations](https://github.com/NRG-Wardog/sidestore-auto-refresh/releases/tag/v6.0.1)
+**[Скачать IPA v6.0.1](https://github.com/NRG-Wardog/sidestore-auto-refresh/releases/download/v6.0.1/LiveContainer-SideStore-v6.0.1.ipa)** · [Примечания к выпуску и ограничения](https://github.com/NRG-Wardog/sidestore-auto-refresh/releases/tag/v6.0.1)
 
-File: `LiveContainer-SideStore-v6.0.1.ipa`
+Файл: `LiveContainer-SideStore-v6.0.1.ipa`
 
 SHA-256: `eaca3f28b32b4a14acc0b1bf16237348f528de18a6eed37552b80d65fb9f84d3`
 
-GitHub source archives are not installable IPAs. Verify the filename and checksum, not just the displayed app version. Read the release notes for exact-build verification and known limitations; a successful build is not proof that every device flow works.
+Архивы исходного кода GitHub нельзя установить как IPA. Проверяйте имя файла и контрольную сумму, а не только версию в приложении. Объём проверки конкретной сборки и ограничения указаны в примечаниях к выпуску. Успешная сборка не доказывает работу всех сценариев на устройстве.
 
 <a id="installation"></a>
-## Install
+## Установка
 
-You need a supported iPhone or iPad, a computer, an Apple Account for signing, device-specific pairing data, and [iLoader 2.3.1 or newer](https://github.com/nab138/iloader/releases/latest) or a compatible IPA installer.
+Нужны поддерживаемый iPhone или iPad, компьютер, Apple Account для подписи, данные пары именно этого устройства и [iLoader 2.3.1 или новее](https://github.com/nab138/iloader/releases/latest) либо совместимый установщик IPA.
 
-1. Download the IPA above. Connect the device by USB, unlock it, and trust the computer. On Windows, install Apple's device drivers if needed.
-2. In iLoader, select the device, sign in with the signing Apple Account, then choose **Installers → Import IPA**. Select this project's IPA, not iLoader's stock SideStore or LiveContainer package.
-3. Keep the required extensions, including **LiveProcess**, and finish installation with the device connected and unlocked.
-4. If prompted, trust the developer under iOS **Settings → General → VPN & Device Management**. Enable **Settings → Privacy & Security → Developer Mode** and confirm after restarting.
-5. In iLoader, open **Management → Manage Pairing File**, rescan installed apps if needed, and use **Place** for the installed app. The pairing data must belong to this exact device.
+1. Скачайте IPA выше. Подключите устройство по USB, разблокируйте его и подтвердите доверие компьютеру. В Windows при необходимости установите драйверы Apple.
+2. В iLoader выберите устройство, войдите в Apple Account для подписи и откройте **Installers → Import IPA**. Выберите IPA этого проекта, а не стандартный пакет SideStore или LiveContainer из установщика.
+3. Сохраните необходимые расширения, включая **LiveProcess**. До завершения установки оставьте устройство подключённым и разблокированным.
+4. При необходимости подтвердите доверие разработчику в iOS: **Настройки → Основные → VPN и управление устройством**. Включите **Конфиденциальность и безопасность → Режим разработчика** и подтвердите после перезагрузки.
+5. В iLoader откройте **Management → Manage Pairing File**, при необходимости повторите поиск приложений и нажмите **Place** для установленного приложения. Данные пары должны принадлежать именно этому устройству.
 
-**Pairing files contain private device credentials. Never attach them to an issue, public log, or screenshot.**
+**Файлы пары содержат закрытые данные доступа к устройству. Не прикладывайте их к сообщениям об ошибках, публичным журналам или снимкам экрана.**
 
-### Configure LocalDevVPN (published v6.0.1 release only)
+### Настройка LocalDevVPN (только опубликованный релиз v6.0.1)
 
-The WireGuard / AmneziaWG candidate is not included in the published IPA and has not yet passed physical-device qualification. Do not use the candidate instructions as a claim of released support.
+Кандидат с WireGuard / AmneziaWG ещё не входит в опубликованный IPA и не прошёл проверку на реальных устройствах. Не считайте поддержку готовой к выпуску.
 
-Install the official **[LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044)** by **Coxson Engineering LLC**. This route does not require an additional IKEv2/IPsec VPN.
+Установите официальный **[LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044)** от **Coxson Engineering LLC**. Дополнительный IKEv2/IPsec VPN для этого способа не нужен.
 
-1. In iOS **Settings → Wi-Fi → ⓘ**, check the current **IP Address** and **Subnet Mask**.
-2. Choose **two different unused IPv4 addresses in the same subnet as the current Wi-Fi connection**. Do not use the phone, router, computer, or another device's address. Check the router's lease/client list; a failed ping alone does not prove an address is unused.
-3. In **LocalDevVPN → Settings → Network Configuration**, enter the selected **Tunnel IP** and **Device IP**, each with **`/32`**.
-4. Enable **Allow Intermediate Addresses**, tap **Done**, then **Save & Apply**.
-5. Connect LocalDevVPN and verify the saved addresses in **Session Details**.
+1. В iOS откройте **Настройки → Wi-Fi → ⓘ** и проверьте **IP-адрес** и **маску подсети**.
+2. Выберите **два разных свободных IPv4-адреса в той же подсети Wi-Fi**. Не используйте адрес телефона, маршрутизатора, компьютера или другого устройства. Проверьте список клиентов или аренды DHCP на маршрутизаторе: отсутствие ответа на ping не доказывает, что адрес свободен.
+3. В **LocalDevVPN → Settings → Network Configuration** введите **Tunnel IP** и **Device IP**, каждый с **`/32`**.
+4. Включите **Allow Intermediate Addresses**, нажмите **Done**, затем **Save & Apply**.
+5. Подключите LocalDevVPN и проверьте сохранённые адреса в **Session Details**.
 
-For example, only on a `192.168.1.x` network with mask `255.255.255.0`, unused `192.168.1.240/32` and `192.168.1.241/32` could be used. Do not copy these addresses without checking your network.
+Пример только для сети `192.168.1.x` с маской `255.255.255.0`: адреса `192.168.1.240/32` и `192.168.1.241/32` подходят, если они свободны. Не копируйте их без проверки своей сети.
 
-**When the Wi-Fi subnet changes, update both addresses before refreshing.**
+**При смене подсети Wi-Fi обновите оба адреса перед обновлением подписи.**
 
-### Sign in and refresh
+### Вход и обновление подписи
 
-Authentication uses the external Mac anisette provider `mac-ani.jkcoxson.com` and retains its identity in Keychain. This is a third-party network/privacy trust boundary, not entirely local authentication. Review it before signing in; do not publish provider identity material.
+Аутентификация использует внешний сервис Mac anisette `mac-ani.jkcoxson.com` и сохраняет его идентификационные данные в Keychain. Это сторонний сервис, которому нужно доверять с точки зрения сети и конфиденциальности, а не полностью локальная аутентификация. Оцените эту зависимость перед входом и не публикуйте идентификационные данные сервиса.
 
-1. With Wi-Fi and LocalDevVPN connected, open **Settings → Account and Signing → Sign In / Authenticate** in the installed app.
-2. Open **Refresh** and run a manual refresh.
-3. Check the final result in refresh history/verification. Starting a task or handing it off is not a successful refresh.
-4. Only after a manual refresh succeeds, enable automatic refresh in **Refresh** and choose an available six-hour, daily, or weekly schedule.
-5. Enable iOS Background App Refresh and allow notifications if you want refresh and expiration alerts.
+1. При подключённых Wi-Fi и LocalDevVPN откройте в приложении **Settings → Account and Signing → Sign In / Authenticate**.
+2. Откройте **Refresh** и запустите обновление вручную.
+3. Проверьте окончательный результат в истории и проверке обновления. Запуск задачи или передача управления сами по себе не означают успех.
+4. Только после успешного ручного обновления включите автоматическое обновление в **Refresh** и выберите доступное расписание: каждые шесть часов, ежедневно или еженедельно.
+5. Включите фоновое обновление приложений в iOS и разрешите уведомления, если нужны сообщения об обновлении и истечении подписи.
 
-After initial setup, the computer should not need to remain connected for the supported refresh path. **Background execution is best-effort:** iOS controls when tasks run. Check the last verified refresh before signing expires; a preferred time is not an exact alarm.
+После первоначальной настройки компьютер не должен оставаться подключённым для поддерживаемого способа обновления. **Фоновое выполнение не гарантируется:** временем запуска управляет iOS. Проверяйте последнее подтверждённое обновление до истечения подписи. Выбранное время не является точным будильником.
 
 <a id="updating-without-losing-your-setup"></a>
-## Update safely
+## Безопасное обновление версии
 
-- Back up important guest data first and read the [release upgrade notes](https://github.com/NRG-Wardog/sidestore-auto-refresh/releases/tag/v6.0.1).
-- Install over the matching existing **LiveContainer** app using the **same signing identity (Apple Account / Personal Team) and matching identifiers**.
-- Keep required extensions, including **LiveProcess**. Do not delete the app first as a routine update step.
-- A standalone SideStore IPA is not a replacement for the combined LiveContainer IPA.
-- Do not reset account, app, or pairing data as speculative recovery.
+- Сначала сохраните резервную копию важных данных гостевых приложений и прочитайте [инструкции по обновлению](https://github.com/NRG-Wardog/sidestore-auto-refresh/releases/tag/v6.0.1).
+- Устанавливайте поверх соответствующего существующего **LiveContainer**, используя **ту же идентичность подписи (Apple Account / Personal Team) и совпадающие идентификаторы**.
+- Сохраните необходимые расширения, включая **LiveProcess**. Не удаляйте приложение перед обычным обновлением.
+- Отдельный IPA SideStore не заменяет объединённый IPA LiveContainer.
+- Не сбрасывайте данные аккаунта, приложения или пары без установленной причины.
 
 <a id="troubleshooting"></a>
-## Troubleshooting
+## Решение проблем
 
-Check these before changing data:
+Перед изменением данных проверьте:
 
-- Exact IPA/build, developer trust, Developer Mode, and required extensions.
-- Official LocalDevVPN connected, two unused same-subnet `/32` addresses, **Allow Intermediate Addresses**, and **Save & Apply**.
-- Pairing belongs to the device and **Account and Signing** authentication is complete.
-- The reported failing stage: network/VPN, CoreDevice/RSD, pairing, authentication, signing, or installation.
-- If automation did not run, try a manual refresh and check iOS Background App Refresh.
+- Точный IPA и сборку, доверие разработчику, режим разработчика и необходимые расширения.
+- Подключение официального LocalDevVPN, два свободных адреса той же подсети с `/32`, **Allow Intermediate Addresses** и **Save & Apply**.
+- Соответствие пары устройству и завершённый вход в **Account and Signing**.
+- Указанный этап ошибки: сеть/VPN, CoreDevice/RSD, пара, аутентификация, подпись или установка.
+- Если автоматическое обновление не запустилось, попробуйте ручное и проверьте фоновое обновление приложений в iOS.
 
-Report the build, device/iOS version, failing action, and a minimal redacted error in [Issues](https://github.com/NRG-Wardog/sidestore-auto-refresh/issues). Never include pairing records, credentials, private keys, or unredacted device logs.
+В [Issues](https://github.com/TheMrMes109/sidestore-auto-refresh/issues) укажите сборку, модель и версию iOS, действие и минимальное сообщение об ошибке без личных данных. Не публикуйте файлы пары, учётные данные, закрытые ключи или неочищенные журналы устройства.
 
 <a id="build-it-yourself"></a>
-## Development
+## Разработка
 
-This repository maintains build scripts, patches, and tests for the combined app and its dependencies.
+Репозиторий содержит сценарии сборки, патчи и тесты объединённого приложения и его зависимостей.
 
-- [Documentation](docs/README.md)
-- [Build and test guide](ci/README.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [Документация](docs/README.md)
+- [Сборка и тестирование](ci/README.md)
+- [Участие в проекте](CONTRIBUTING.md) · [Безопасность](SECURITY.md)
 
-Follow [Contributing](CONTRIBUTING.md) for focused checks and their prerequisites, then run `git diff --check`. Full validation requires external source checkouts and native toolchains; native iOS builds use the supported macOS/Xcode workflow in the build guide.
+Выборочные проверки и необходимые условия описаны в [руководстве участника](CONTRIBUTING.md). Также выполните `git diff --check`. Полная проверка требует внешних исходников и нативных инструментов; сборка iOS использует окружение macOS/Xcode из руководства по сборке.
 
-## License
+## Лицензия
 
-Repository-authored work is covered by [MIT](LICENSE) unless stated otherwise. Upstream components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+Оригинальные материалы репозитория распространяются под [MIT](LICENSE), если не указано иное. Компоненты сторонних проектов сохраняют свои лицензии: [уведомления](THIRD_PARTY_NOTICES.md).
