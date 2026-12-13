@@ -22,7 +22,7 @@
     ],
     "SideStore": [
       "TheMrMes109/SideStore",
-      "ebe3e81cd14e8fb8c9ced0cd14b51264c25af4e8"
+      "8157ad076a07fdecfad03b6f10c2d36bd2163c44"
     ],
     "SideStore/Dependencies/SideSign": [
       "NRG-Wardog/SideSign",
@@ -221,7 +221,7 @@
     },
     "SideStore": {
       "baseline": "5afdedc3e50be60082ac1d405a456274920b8eab",
-      "tree": "3761cdb9181d87e80af439bf9642f3c640015cb7",
+      "tree": "bc64382e91e0a599b1fd0646e9fcdb0d44392c1f",
       "files": {
         ".ci/branch-cleanup/allowlist.json": "f4fa7e585a01a176694441a15fb33bf8cfbc8ce7",
         ".ci/branch-cleanup/cleanup.py": "df045ca65ba6b522caa5412e58cac3b81f0c9467",
@@ -290,7 +290,7 @@
         "SideStore/DatabaseRecovery.swift": "cf67a50f667d47a4d94712b95b5661f44d95cbbb",
         "SideStore/DatabaseRecoverySQLite.c": "d0c84d7595dfe2524d25d1c2a16160cb7df53a0c",
         "SideStore/MaintenanceManager.swift": "cb99830aa299f3c01060b997ce8cfe3c1d85b20c",
-        "SideStore/Views/Settings/Advanced/Connection/ConnectionConfigView.swift": "8b59f1f4f772874f3b54aa444480386bcd22aa80",
+        "SideStore/Views/Settings/Advanced/Connection/ConnectionConfigView.swift": "d944a665eb6352c7c2f335f6012b313988ed6f93",
         "docs/database-recovery/README.md": "b076875170c084a8463e0795a1283274f2193929",
         "docs/integration/DIAGNOSTIC_PROVIDER_SEQUENCE.md": "908237f851dd7b3310149a9cb8237eb5e0a7b633",
         "scripts/ci/maintained_dependencies.py": "d3ed8ca6ecf4ee0d203741415959ed76f75a577f",
