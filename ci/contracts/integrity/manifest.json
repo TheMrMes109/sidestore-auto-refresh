@@ -229,7 +229,7 @@
     "tests/test_verify_candidate_ipa.py": "f397debc025910e0d7cff79d865f5403362779c0eba838f99ebabfac5404318b",
     "ci/build/verify_candidate_graph.py": "eb730266ecd0a25771da8688dac5b88e2eb314202a6eed1e095c273b32b414f3",
     "tests/test_documentation.py": "793502e8732f6e3da38669630df8a4e56318a63486266d058eff75aeff3c32b3",
-    "README.md": "ffc01170a07896c2bb3e3d2970ce0aa8e08e4b61b60247170b5cc665136e7c2c",
+    "README.md": "9ec419cafea3c8e447047c0baba67ca9a5510ad08c5fdba148559e3fb6364a42",
     "README.ru.md": "cda1009fc65dc2c7fd74f6b371530c4eee0e0d87c591589eef750edb166935e8",
     "docs/README.md": "e04b43ba1cdb6b053031166b3d20d58690fe75d656171c7eb386d27bb78d87f2",
     "docs/wireguard-amneziawg-migration.md": "b092e3b384027c29f34481d6c99294e26f9d90eb35223daaa58a250bb3c612c3",
